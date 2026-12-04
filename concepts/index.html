@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Роман Беленко — выбор дизайна</title>
-  <meta name="description" content="Варианты дизайна сайта Романа Беленко: новые 04–08 с правками, исходные концепты 01–03 и архив для сравнения.">
+  <meta name="description" content="Варианты дизайна сайта Романа Беленко: 03b, новые 04–08 с правками, исходные концепты 01–03 и архив для сравнения.">
   <meta name="theme-color" content="#F3F2EF">
   <link rel="icon" href="data:,">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.cvReady)document.documentElement.classList.remove("js")},3000);</script>
@@ -115,6 +115,19 @@
     .n-curtain .card__label small { color: inherit; opacity: .8; }
     .n-curtain .card__stage { position: absolute; left: 22px; top: 22px; z-index: 2; color: #fff; font: italic 400 18px/1 "Cormorant Garamond", Georgia, serif; }
 
+    /* 03b — отдельная карточка: превью в духе 03 + блок сравнения */
+    .cards--feature { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 32px); }
+    .c3b .card__media img { object-position: 76% 36%; }
+    .c3b .card__stage { letter-spacing: .24em; }
+    .compare { grid-column: 2 / -1; align-self: end; display: grid; gap: 18px; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
+    .compare h3 { font: 300 clamp(24px, 2.4vw, 34px)/1.05 "Jost", "Futura", sans-serif; text-transform: uppercase; }
+    .compare ul { display: grid; gap: 8px; color: var(--muted); font-size: 14.5px; }
+    .compare li::before { content: "‖"; margin-right: 10px; color: var(--fg); }
+    .compare__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .compare__links a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--fg); border-radius: 999px; color: var(--fg); text-decoration: none; font-size: 13px; font-weight: 500; transition: background-color .3s ease, color .3s ease; }
+    .compare__links a:hover { background: var(--fg); color: #fff; }
+    @media (max-width: 960px) { .cards--feature { grid-template-columns: 1fr; gap: 32px; } .compare { grid-column: auto; } }
+
     /* архив */
     .archive { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); }
     .arch { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 18px; align-items: baseline; padding: 26px 28px; border: 1px solid var(--line); background: rgba(255, 255, 255, .55); text-decoration: none; transition: background-color .3s ease, border-color .3s ease; }
@@ -142,7 +155,41 @@
         <p class="k">Редизайн · выбор дизайна</p>
         <h1>Пять новых вариантов и&nbsp;архив</h1>
       </div>
-      <p class="lead">Сверху — новые варианты 04–08 с правками Романа и новыми фото. Ниже — исходные концепты 01–03 и архив: Legacy v1 и забракованный v2. Переключаться можно капсулой внизу экрана.</p>
+      <p class="lead">Сверху — свежий 03b (концепт 03 с музыкальными деталями), затем новые варианты 04–08 с правками Романа и новыми фото. Ниже — исходные концепты 01–03 и архив: Legacy v1 и забракованный v2. Переключаться можно капсулой внизу экрана.</p>
+    </section>
+
+    <section class="group wrap" aria-labelledby="g0">
+      <div class="group__head">
+        <span class="group__num">03b</span>
+        <h2 id="g0">Контрастный ритм + музыкальные детали <span class="tag">новое</span></h2>
+        <p>Чистый концепт 03 (Jost + Manrope, строгий монохром, липкая сцена и наезжающий лист) с тонкими партитурными деталями и актуальным порядком секций.</p>
+      </div>
+      <div class="cards--feature">
+        <a class="card c3 c3b" href="03b-editorial-musical/">
+          <div class="card__media">
+            <img src="media/v2/dir-arrangements.webp" width="1600" height="1200" alt="" loading="lazy">
+            <span class="card__stage">Attacca ↓</span>
+            <span class="card__label">Роман Беленко<small>‖ I · Programma → V · Contatto</small></span>
+          </div>
+          <div class="card__meta"><span class="card__num">03b</span><span class="card__name">Контрастный ритм + музыкальные детали</span><span class="card__go" aria-hidden="true">→</span></div>
+          <p class="card__desc">Сцена 9922 за пультом, белый лист наезжает поверх; Направления → Партитуры → Обо мне → Галерея → Контакты.</p>
+          <div class="swatches" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#FFFFFF"></i><i style="background:#F4F4F2"></i><i style="background:#6E6E6E"></i></div>
+        </a>
+        <div class="compare">
+          <h3>Что добавлено к 03</h3>
+          <ul>
+            <li>«Attacca ↓» на сцене и тонкий курсор прокрутки до «Fine»</li>
+            <li>Двойные тактовые черты между секциями и итальянские ремарки I–V</li>
+            <li>Legato-переходы, кнопка «↑ D.C.» и спокойное «Fine» в футере</li>
+            <li>Переключатель «Свет / Сцена»: белый или вечерний тёмный лист</li>
+            <li>Новые фото, «Обо мне» перед галереей, компактные значки контактов</li>
+          </ul>
+          <div class="compare__links">
+            <a href="03-editorial-contrast/">Открыть 03 <span aria-hidden="true">→</span></a>
+            <a href="03b-editorial-musical/">Открыть 03b <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="group wrap" aria-labelledby="g1">
