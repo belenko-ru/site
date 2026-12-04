@@ -307,8 +307,9 @@ body {
 /* ---------- II · партитуры: веер листов + 3D-наклон ---------- */
 .scores { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 112px); }
 .score__sheet {
+  --sheet-pad: clamp(14px, 2vw, 28px);
   position: relative; display: block;
-  padding: clamp(28px, 5vw, 80px);
+  padding: var(--sheet-pad);
   background: var(--bg-2);
   perspective: 1400px;
 }
@@ -319,12 +320,12 @@ body {
   transition: transform .7s var(--legato);
 }
 .score__sheet::before, .score__sheet::after {
-  content: ""; position: absolute; inset: clamp(28px, 5vw, 80px); background: #fff;
+  content: ""; position: absolute; inset: var(--sheet-pad); background: #fff;
   box-shadow: 0 20px 40px -24px var(--sheet-shadow);
   transition: transform .8s var(--legato);
 }
-.score__sheet:hover::before, .score__sheet:focus-visible::before { transform: rotate(-4deg) translateX(-14px); }
-.score__sheet:hover::after, .score__sheet:focus-visible::after { transform: rotate(3deg) translateX(14px); }
+.score__sheet:hover::before, .score__sheet:focus-visible::before { transform: rotate(-2.5deg) translateX(-8px); }
+.score__sheet:hover::after, .score__sheet:focus-visible::after { transform: rotate(2deg) translateX(8px); }
 .score__body { margin-top: 32px; }
 .score__idx { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .score__body h3 { margin-top: 14px; font: italic 300 clamp(40px, 4.4vw, 72px)/.96 var(--serif); text-transform: none; }
