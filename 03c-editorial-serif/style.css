@@ -305,7 +305,7 @@ body {
 }
 
 /* ---------- II · партитуры: веер листов + 3D-наклон ---------- */
-.scores { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 112px); }
+.scores { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
 .score__sheet {
   --sheet-pad: clamp(14px, 2vw, 28px);
   position: relative; display: block;
