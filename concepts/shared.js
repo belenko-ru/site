@@ -15,6 +15,23 @@
   const canDialog = typeof HTMLDialogElement === "function" && "showModal" in HTMLDialogElement.prototype;
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
+  /* ---------- Капсула вариантов: на узком экране текущий пункт — по центру ---------- */
+  const centerActiveSwitch = () => {
+    const active = document.querySelector('.cv-switch a[aria-current="page"]');
+    const sw = active && active.closest(".cv-switch");
+    if (!sw || sw.scrollWidth <= sw.clientWidth) return;
+    try {
+      active.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+    } catch (_) {
+      active.scrollIntoView({ inline: "center", block: "nearest" }); // старый Safari
+    }
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", centerActiveSwitch, { once: true });
+  } else {
+    centerActiveSwitch();
+  }
+
   /* ---------- Шапка ---------- */
   const header = document.querySelector("[data-header]");
   if (header) {

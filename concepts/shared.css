@@ -356,9 +356,11 @@ dialog.cv-lightbox[open] { display: flex; flex-direction: column; animation: cv-
 .cv-theme svg { width: 18px; height: 18px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .cv-theme[aria-pressed="true"] svg { transform: rotate(180deg); }
 
-/* ---------- Капсула серии 04–08: подписи только у текущего, стрелки ‹ › ---------- */
+/* ---------- Капсула всех 9 вариантов: подписи только у текущего, стрелки ‹ › ---------- */
 .cv-switch--series a:not([aria-current]) .cv-switch__label { display: none; }
-.cv-switch--series .cv-switch__step { padding: 0 .7rem; font-size: 14px; }
+.cv-switch--series a { padding: 0 .6rem; }
+.cv-switch--series a[aria-current="page"] { padding: 0 .78rem; }
+.cv-switch--series .cv-switch__step { padding: 0 .65rem; font-size: 14px; }
 .cv-switch--series .cv-switch__sep {
   width: 1px; height: 16px; margin: 0 4px; flex: none;
   background: currentColor; opacity: .25;
