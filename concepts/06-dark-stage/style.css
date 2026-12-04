@@ -1,0 +1,101 @@
+/* Варианты 05 и 06 — серия 02 «Концертный тёмный» (файл одинаковый в обеих папках).
+   .hero--portrait — портрет 0235 справа из темноты; .hero--wide — сцена 9922 на весь экран. */
+:root {
+  --bg: #0D0D0F;
+  --bg-2: #151518;
+  --fg: #F2EFEA;
+  --muted: #969189;
+  --line: rgba(242, 239, 234, .1);
+  --line-strong: rgba(201, 178, 138, .4);
+  --accent: #C9B28A;      /* латунь */
+  --accent-2: #B53838;    /* кармин */
+  --sheet: #E9E5DE;
+  --sheet-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 0 90px rgba(242, 239, 234, .12), 0 70px 120px -50px rgba(0, 0, 0, .95);
+  --btn-bg: #C9B28A; --btn-fg: #0D0D0F; --btn-hover: #DCC8A2;
+  --jg-dim: grayscale(.6) brightness(.75);
+
+  --cv-header-fg: var(--fg);
+  --cv-header-bg: transparent;
+  --cv-header-bg-solid: rgba(13, 13, 15, .82);
+  --cv-header-line-solid: rgba(242, 239, 234, .07);
+  --cv-header-blur-solid: blur(14px) saturate(1.2);
+  --cv-menu-bg: #0D0D0F; --cv-menu-fg: var(--fg);
+  --cv-focus: var(--accent); --cv-fg: var(--fg); --cv-bg: var(--bg);
+  --cv-progress: var(--accent); --cv-progress-track: rgba(242, 239, 234, .06); --cv-progress-head: var(--accent-2);
+
+  --cv-sw-bg: rgba(21, 21, 24, .72); --cv-sw-fg: rgba(242, 239, 234, .7); --cv-sw-fg-hover: #fff;
+  --cv-sw-line: rgba(242, 239, 234, .12); --cv-sw-active-bg: var(--accent); --cv-sw-active-fg: #0D0D0F;
+  --cv-dc-bg: rgba(201, 178, 138, .92); --cv-dc-fg: #0D0D0F; --cv-dc-line: rgba(201, 178, 138, .5);
+
+  --cv-ov-bg: rgba(10, 10, 12, .97); --cv-ov-fg: var(--fg); --cv-ov-muted: var(--muted);
+  --cv-ov-line: rgba(242, 239, 234, .16); --cv-ov-hover: rgba(201, 178, 138, .14);
+}
+
+/* ---------- hero: кадр из темноты, 100svh ---------- */
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+.hero__media { position: absolute; inset: 0 0 0 auto; z-index: -2; }
+.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 22%); }
+.hero::before { /* виньетка и уход в чёрный снизу */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to top, var(--bg) 0, rgba(13, 13, 15, .6) 22%, transparent 48%),
+    radial-gradient(ellipse 80% 70% at 70% 40%, transparent 40%, rgba(13, 13, 15, .55) 100%);
+}
+.hero::after { /* плёночное зерно */
+  content: ""; position: absolute; inset: -50%; z-index: -1; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* портрет справа, растворяется влево */
+.hero--portrait .hero__media { width: min(64vw, 1040px); }
+.hero--portrait .hero__media img {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42%);
+  mask-image: linear-gradient(to right, transparent 0, #000 42%);
+}
+/* сцена на всю ширину, текст слева в тени */
+.hero--wide .hero__media { width: 100%; }
+.hero--wide::before {
+  background:
+    linear-gradient(to top, var(--bg) 0, rgba(13, 13, 15, .55) 24%, transparent 50%),
+    linear-gradient(to right, rgba(13, 13, 15, .92) 0, rgba(13, 13, 15, .6) 34%, transparent 66%);
+}
+.hero__content {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-bottom: clamp(88px, 14vh, 150px);
+}
+.hero__kicker { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 14px 2px rgba(181, 56, 56, .7); }
+.hero__title { margin: 22px 0 26px; font: 300 clamp(68px, 11.5vw, 200px)/.84 var(--serif); letter-spacing: -.02em; }
+.hero__title em { display: block; padding-left: .55em; font-style: italic; }
+.hero__lead { max-width: 40ch; color: rgba(242, 239, 234, .8); font-size: clamp(15px, 1.15vw, 18px); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero__attacca { position: absolute; right: var(--pad); bottom: clamp(88px, 14vh, 150px); color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__media img { animation: dolly 2.4s var(--ease) both; }
+  .hero__kicker, .hero__title, .hero__lead, .hero__cta { animation: cv-rise 1.2s var(--ease) both; }
+  .hero__title { animation-delay: .15s; }
+  .hero__lead { animation-delay: .3s; }
+  .hero__cta { animation-delay: .42s; }
+}
+@keyframes dolly { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@media (max-width: 768px) {
+  .hero--portrait .hero__media { width: 100%; }
+  .hero__media img { object-position: var(--pos-m, var(--pos, 50% 14%)); -webkit-mask-image: none !important; mask-image: none !important; }
+  .hero::before, .hero--wide::before {
+    background: linear-gradient(to top, var(--bg) 0, rgba(13, 13, 15, .82) 34%, rgba(13, 13, 15, .1) 62%, rgba(13, 13, 15, .45) 100%);
+  }
+  .hero__attacca { position: static; margin-top: 28px; }
+}
+
+/* ---------- концертные акценты ---------- */
+.scores-sec {
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 20%, rgba(201, 178, 138, .07), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 75% 75%, rgba(181, 56, 56, .06), transparent 70%),
+    var(--bg);
+}
+.about { background: var(--bg-2); }
+.about__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg-2), transparent 30%); pointer-events: none; }
+.about__photo img { filter: saturate(.9); }
+.jg__item img { filter: brightness(.92) saturate(.95); }
+.jg__item:hover img { filter: none; }

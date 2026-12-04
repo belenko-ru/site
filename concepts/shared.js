@@ -5,6 +5,8 @@
 (() => {
   "use strict";
   window.cvReady = true;
+  // Серия 04–08 дополнительно: курсор прокрутки [data-progress], ↑ D.C. [data-dc],
+  // переключатель темы [data-theme-toggle].
 
   const root = document.documentElement;
   root.classList.add("js");
@@ -69,6 +71,53 @@
     };
     setFade();
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(setFade); } }, { passive: true });
+  }
+
+  /* ---------- Курсор прокрутки (--progress: 0…1) и кнопка ↑ D.C. ---------- */
+  const progress = document.querySelector("[data-progress]");
+  const dc = document.querySelector("[data-dc]");
+  if (progress || dc) {
+    let pending = false;
+    const onScroll = () => {
+      pending = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
+      progress?.style.setProperty("--progress", p.toFixed(4));
+      dc?.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.6);
+    };
+    onScroll();
+    const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(onScroll); } };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // D.C. — da capo: плавно к началу и фокус на первую ссылку шапки
+    dc?.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      document.querySelector("[data-header] .brand")?.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- Светлая / тёмная тема (data-theme на <html>, по умолчанию — как в системе) ---------- */
+  const themeToggles = document.querySelectorAll("[data-theme-toggle]");
+  if (themeToggles.length) {
+    const KEY = "cv-theme";
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const current = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+    const sync = () => {
+      const dark = current() === "dark";
+      themeToggles.forEach((b) => {
+        b.setAttribute("aria-pressed", String(dark));
+        b.title = dark ? "Тёмная тема включена" : "Светлая тема включена";
+      });
+    };
+    themeToggles.forEach((b) => b.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem(KEY, next); } catch { /* приватный режим — тема до перезагрузки */ }
+      sync();
+    }));
+    systemDark.addEventListener?.("change", sync);
+    sync();
   }
 
   /* ---------- Появление блоков ---------- */

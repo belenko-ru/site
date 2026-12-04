@@ -278,3 +278,91 @@ dialog.cv-lightbox[open] { display: flex; flex-direction: column; animation: cv-
 @media (prefers-reduced-motion: reduce) {
   .cv-lightbox__figure img { transition: none; transform: none; }
 }
+
+/* ==========================================================================
+   Серия 04–08: курсор прокрутки, ↑ D.C., переключатель темы, капсула 04–08.
+   Только новые классы — концепты 01–03 эти правила не задевают.
+   ========================================================================== */
+
+/* ---------- Курсор прокрутки: тонкая «нотная линия» под шапкой ---------- */
+.cv-progress {
+  position: absolute; left: 0; right: 0; top: 100%; height: 1px;
+  pointer-events: none;
+  opacity: clamp(0, calc(var(--progress, 0) * 40), 1);
+  transition: opacity .3s ease;
+}
+.cv-progress::before,
+.cv-progress::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; }
+.cv-progress::before { right: 0; background: var(--cv-progress-track, transparent); }
+.cv-progress::after {
+  width: 100%; background: var(--cv-progress, currentColor); opacity: .55;
+  transform: scaleX(var(--progress, 0)); transform-origin: left;
+}
+.cv-progress i { /* бегунок-курсор: короткий штрих, как метка такта */
+  position: absolute; top: -3px; left: calc(var(--progress, 0) * 100%);
+  width: 2px; height: 7px; margin-left: -1px;
+  background: var(--cv-progress-head, currentColor);
+}
+
+/* ---------- ↑ D.C. (da capo — к началу) ---------- */
+.cv-dc {
+  position: fixed; z-index: 56;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: .45em;
+  height: 44px; padding: 0 16px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--cv-dc-line, rgba(255, 255, 255, .14));
+  background: var(--cv-dc-bg, rgba(18, 18, 18, .78));
+  color: var(--cv-dc-fg, #fff);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  font: 500 13px/1 var(--cv-sw-font, system-ui, sans-serif);
+  letter-spacing: .06em; white-space: nowrap; text-decoration: none;
+  transition: opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s, background-color .25s ease;
+}
+.cv-dc__arrow { font-size: 17px; line-height: 1; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.cv-dc__more {
+  display: inline-block; max-width: 0; overflow: hidden; opacity: 0;
+  letter-spacing: .02em;
+  transition: max-width .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
+}
+.cv-dc:hover .cv-dc__arrow, .cv-dc:focus-visible .cv-dc__arrow { transform: translateY(-3px); }
+@media (hover: hover) and (min-width: 769px) {
+  .cv-dc:hover .cv-dc__more, .cv-dc:focus-visible .cv-dc__more { max-width: 7em; opacity: .72; }
+}
+.js .cv-dc:not(.is-visible) {
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
+}
+@media (max-width: 768px) {
+  .cv-dc { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 54px); height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-dc, .cv-dc__arrow, .cv-dc__more { transition: none; }
+}
+
+/* ---------- Переключатель светлой/тёмной темы ---------- */
+.cv-tools { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; }
+.cv-theme {
+  width: 40px; height: 40px; flex: none;
+  display: inline-grid; place-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 50%;
+  background: transparent; cursor: pointer;
+  transition: border-color .25s ease, background-color .25s ease;
+}
+.cv-theme:hover { border-color: currentColor; }
+.cv-theme svg { width: 18px; height: 18px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.cv-theme[aria-pressed="true"] svg { transform: rotate(180deg); }
+
+/* ---------- Капсула серии 04–08: подписи только у текущего, стрелки ‹ › ---------- */
+.cv-switch--series a:not([aria-current]) .cv-switch__label { display: none; }
+.cv-switch--series .cv-switch__step { padding: 0 .7rem; font-size: 14px; }
+.cv-switch--series .cv-switch__sep {
+  width: 1px; height: 16px; margin: 0 4px; flex: none;
+  background: currentColor; opacity: .25;
+}
+.cv-switch--series .cv-switch__sep + a::before,
+.cv-switch--series .cv-switch__step + a::before,
+.cv-switch--series a + .cv-switch__step::before { opacity: 0; }
