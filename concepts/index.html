@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Роман Беленко — дизайн-концепты v2</title>
+  <meta name="description" content="Три дизайн-концепта сайта Романа Беленко: галерейный светлый, концертный тёмный и контрастный ритм.">
+  <meta name="theme-color" content="#F3F2EF">
+  <link rel="icon" href="data:,">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.cvReady)document.documentElement.classList.remove("js")},3000);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&amp;family=Jost:wght@300&amp;family=Manrope:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="shared.css">
+  <script src="shared.js" defer></script>
+  <style>
+    :root {
+      --bg: #F3F2EF; --fg: #141414; --muted: #6B6B6B; --line: rgba(0, 0, 0, .1);
+      --pad: clamp(20px, 4.6vw, 80px);
+      --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+      --cv-sw-bg: rgba(255, 255, 255, .8); --cv-sw-fg: #555; --cv-sw-fg-hover: #141414;
+      --cv-sw-line: rgba(0, 0, 0, .08); --cv-sw-active-bg: #141414; --cv-sw-active-fg: #fff;
+      --cv-sw-font: var(--font);
+    }
+    body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; padding-bottom: 80px; }
+    .wrap { max-width: 1600px; margin-inline: auto; padding-inline: var(--pad); }
+
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 26px; font-size: 13.5px; }
+    .top b { font-weight: 600; font-size: 15px; }
+    .top a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .25s ease, border-color .25s ease; }
+    .top a:hover { color: var(--fg); border-color: var(--fg); }
+
+    .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: end; padding-block: clamp(48px, 8vw, 120px) clamp(40px, 6vw, 88px); border-bottom: 1px solid var(--line); }
+    .intro p.k { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .intro h1 { margin-top: 18px; font-weight: 300; font-size: clamp(44px, 7.4vw, 124px); line-height: .94; letter-spacing: -.045em; }
+    .intro .lead { color: var(--muted); max-width: 44ch; justify-self: end; }
+    @media (max-width: 800px) { .intro { grid-template-columns: 1fr; } .intro .lead { justify-self: start; } }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 32px); padding-block: clamp(40px, 6vw, 88px); }
+    .card { display: block; text-decoration: none; }
+    .card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+    .card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+    .card:hover .card__media img { transform: scale(1.04); }
+    .card__label { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; }
+
+    /* 01 — светлый: белое поле, портрет справа, тонкая подпись */
+    .c1 .card__media { background: #fff; }
+    .c1 .card__media img { left: 38%; width: 62%; height: 78%; top: 8%; }
+    .c1 .card__label { color: #141414; font-weight: 300; font-size: clamp(28px, 2.6vw, 40px); line-height: .95; letter-spacing: -.04em; bottom: auto; top: 22px; }
+    .c1 .card__label small { display: block; margin-top: 10px; font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #6B6B6B; }
+    .c1 .card__thumb { position: absolute; left: 8%; bottom: 8%; width: 44%; aspect-ratio: 4 / 3; overflow: hidden; z-index: 1; }
+    .c1 .card__thumb img { left: 0; top: 0; width: 100%; height: 100%; }
+
+    /* 02 — тёмный: кадр из темноты, курсив */
+    .c2 .card__media { background: #0D0D0F; }
+    .c2 .card__media img { object-position: 50% 20%; filter: brightness(.9); }
+    .c2 .card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 13, 15, .92), transparent 55%); }
+    .c2 .card__label { color: #F2EFEA; font: italic 300 clamp(36px, 3.4vw, 56px)/.9 "Cormorant Garamond", Georgia, serif; }
+    .c2 .card__label small { display: block; margin-bottom: 10px; font: 500 11px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; color: #C9B28A; }
+
+    /* 03 — контраст: сцена сверху, белый лист снизу */
+    .c3 .card__media { background: #fff; }
+    .c3 .card__media img { height: 62%; object-position: 62% 32%; }
+    .c3 .card__media::before { content: ""; position: absolute; inset: 0 0 38% 0; z-index: 1; background: linear-gradient(to top, rgba(11, 11, 12, .55), transparent 60%); }
+    .c3 .card__label { color: #111; font: 300 clamp(26px, 2.4vw, 38px)/.95 "Jost", "Futura", sans-serif; text-transform: uppercase; }
+    .c3 .card__label small { display: block; margin-top: 10px; font: 500 11px/1 var(--font); letter-spacing: .16em; color: #6E6E6E; }
+    .c3 .card__stage { position: absolute; left: 22px; top: 22px; z-index: 2; color: #fff; font: 300 12px/1 "Jost", sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+
+    .card__meta { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--line); }
+    .card__num { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card__name { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
+    .card__go { font-size: 13px; font-weight: 500; transition: transform .3s ease; }
+    .card:hover .card__go { transform: translateX(6px); }
+    .card__desc { margin-top: 8px; color: var(--muted); font-size: 14.5px; max-width: 44ch; }
+    .swatches { display: flex; gap: 6px; margin-top: 14px; }
+    .swatches i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+    @media (max-width: 960px) { .cards { grid-template-columns: 1fr; gap: 64px; } .card__media { aspect-ratio: 4 / 4.2; } }
+
+    .legacy { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 28px 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    .legacy a { color: var(--fg); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--fg); padding-bottom: 2px; }
+  </style>
+</head>
+<body id="top">
+  <header class="top wrap">
+    <b>Роман Беленко</b>
+    <a href="../">Текущий сайт (Legacy v1) →</a>
+  </header>
+
+  <main>
+    <section class="intro wrap">
+      <div>
+        <p class="k">Редизайн v2 · дизайн-концепты</p>
+        <h1>Три взгляда на&nbsp;один сайт</h1>
+      </div>
+      <p class="lead">Одинаковое содержание — реальные фото, две партитуры, контакты, — но разная атмосфера. Каждый концепт живой: меню, просмотр нот, галерея с лайтбоксом. Переключаться можно капсулой внизу экрана.</p>
+    </section>
+
+    <section class="cards wrap" aria-label="Концепты">
+      <a class="card c1" href="01-gallery-light/">
+        <div class="card__media">
+          <img src="media/photos/hero-portrait.webp" width="1200" height="1440" alt="" loading="lazy">
+          <span class="card__thumb"><img src="media/photos/about-conducting.webp" width="1600" height="1200" alt="" loading="lazy"></span>
+          <span class="card__label">Роман<br>Беленко<small>Галерейная подача</small></span>
+        </div>
+        <div class="card__meta"><span class="card__num">01</span><span class="card__name">Галерейный светлый</span><span class="card__go" aria-hidden="true">→</span></div>
+        <p class="card__desc">Белое поле, тонкие линии, журнальная асимметрия и фото без рамок — ближе всего к портфолио на Wfolio.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#F7F7F5"></i><i style="background:#6B6B6B"></i><i style="background:#141414"></i></div>
+      </a>
+      <a class="card c2" href="02-concert-dark/">
+        <div class="card__media">
+          <img src="media/photos/concert-baton-spotlight.webp" width="1200" height="1440" alt="" loading="lazy">
+          <span class="card__label"><small>Концертная афиша</small>Роман Беленко</span>
+        </div>
+        <div class="card__meta"><span class="card__num">02</span><span class="card__name">Концертный тёмный</span><span class="card__go" aria-hidden="true">→</span></div>
+        <p class="card__desc">Угольная сцена, кадр из темноты, Cormorant Garamond и кармин с латунью. Партитуры светятся на тёмном.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#0D0D0F"></i><i style="background:#151518"></i><i style="background:#B53838"></i><i style="background:#C9B28A"></i><i style="background:#F2EFEA"></i></div>
+      </a>
+      <a class="card c3" href="03-editorial-contrast/">
+        <div class="card__media">
+          <img src="media/photos/about-conducting.webp" width="1600" height="1200" alt="" loading="lazy">
+          <span class="card__stage">Сцена</span>
+          <span class="card__label">Роман Беленко<small>→ белая галерея</small></span>
+        </div>
+        <div class="card__meta"><span class="card__num">03</span><span class="card__name">Контрастный ритм</span><span class="card__go" aria-hidden="true">→</span></div>
+        <p class="card__desc">Первый экран — тёмный кадр с оркестром на всю ширину; дальше белый лист наезжает на сцену и открывает галерею.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#FFFFFF"></i><i style="background:#F4F4F2"></i><i style="background:#6E6E6E"></i></div>
+      </a>
+    </section>
+
+    <section class="legacy wrap">
+      <p>Концепты закрыты от индексации и не заменяют текущий сайт.</p>
+      <a href="../">Открыть Legacy v1</a>
+    </section>
+  </main>
+
+  <nav class="cv-switch" aria-label="Дизайн-концепты">
+    <a href="01-gallery-light/"><b>01</b><span class="cv-switch__label">Светлый</span></a>
+    <a href="02-concert-dark/"><b>02</b><span class="cv-switch__label">Тёмный</span></a>
+    <a href="03-editorial-contrast/"><b>03</b><span class="cv-switch__label">Контрастный</span></a>
+    <a href="./" aria-current="page">Выбор</a>
+    <a href="../"><span class="cv-switch__long">Legacy&nbsp;</span>v1</a>
+  </nav>
+</body>
+</html>
