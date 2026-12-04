@@ -8,21 +8,21 @@
 
 /* Цвета листа регистрируем как <color>, чтобы «Свет ↔ Сцена» плавно перетекал
    во всех элементах сразу (без @property — просто мгновенное переключение). */
-@property --bg { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
-@property --bg-2 { syntax: "<color>"; inherits: true; initial-value: #F4F4F2; }
-@property --fg { syntax: "<color>"; inherits: true; initial-value: #111112; }
-@property --muted { syntax: "<color>"; inherits: true; initial-value: #6E6E6E; }
-@property --soft { syntax: "<color>"; inherits: true; initial-value: #9A9A9A; }
-@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, .1); }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #F3F1EC; }
+@property --bg-2 { syntax: "<color>"; inherits: true; initial-value: #E8E5DD; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #181715; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #5F5C56; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #87837B; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(24, 23, 21, .12); }
 
 :root {
   --ink: #0B0B0C;
-  --bg: #FFFFFF;
-  --bg-2: #F4F4F2;
-  --fg: #111112;
-  --muted: #6E6E6E;
-  --soft: #9A9A9A;
-  --line: rgba(0, 0, 0, .1);
+  --bg: #F3F1EC;
+  --bg-2: #E8E5DD;
+  --fg: #181715;
+  --muted: #5F5C56;
+  --soft: #87837B;
+  --line: rgba(24, 23, 21, .12);
   --pad: clamp(20px, 4.6vw, 80px);
   --gap: clamp(16px, 2vw, 32px);
   --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
@@ -35,7 +35,7 @@
   --cv-header-fg-solid: var(--fg);
   --header-scrim: linear-gradient(to bottom, rgba(0, 0, 0, .35), transparent);
   --cv-header-bg: rgba(255, 255, 255, 0);
-  --cv-header-bg-solid: rgba(255, 255, 255, .92);
+  --cv-header-bg-solid: rgba(243, 241, 236, .92);
   --cv-header-line-solid: var(--line);
   --cv-header-blur-solid: blur(12px);
   --cv-menu-bg: var(--ink);
@@ -51,11 +51,11 @@
   --cv-sw-active-fg: var(--ink);
   --cv-sw-font: var(--sans);
 
-  --cv-ov-bg: rgba(255, 255, 255, .985);
+  --cv-ov-bg: rgba(243, 241, 236, .985);
   --cv-ov-fg: var(--fg);
   --cv-ov-muted: var(--muted);
-  --cv-ov-line: rgba(0, 0, 0, .14);
-  --cv-ov-hover: rgba(0, 0, 0, .05);
+  --cv-ov-line: rgba(24, 23, 21, .14);
+  --cv-ov-hover: rgba(24, 23, 21, .05);
   --cv-ui-font: var(--sans);
 
   --cv-progress: currentColor;
@@ -67,20 +67,20 @@
 
 /* «Сцена»: вечерний тёмный лист. Сцена (hero) и так тёмная — меняется только .paper и шапка. */
 :root[data-theme="dark"] {
-  --bg: #0B0B0C;
-  --bg-2: #161618;
-  --fg: #F2F2F0;
-  --muted: #9A9A98;
-  --soft: #6A6A6A;
-  --line: rgba(255, 255, 255, .12);
-  --sheet-shadow: rgba(0, 0, 0, .8);
-  --cv-header-bg-solid: rgba(11, 11, 12, .9);
-  --cv-ov-bg: rgba(11, 11, 12, .985);
-  --cv-ov-line: rgba(255, 255, 255, .16);
-  --cv-ov-hover: rgba(255, 255, 255, .06);
-  --cv-dc-bg: rgba(242, 242, 240, .92);
-  --cv-dc-fg: var(--ink);
-  --cv-dc-line: rgba(0, 0, 0, .1);
+  --bg: #1B1C1F;
+  --bg-2: #24262B;
+  --fg: #EFECE6;
+  --muted: #A6A39B;
+  --soft: #78756E;
+  --line: rgba(239, 236, 230, .13);
+  --sheet-shadow: rgba(0, 0, 0, .65);
+  --cv-header-bg-solid: rgba(27, 28, 31, .92);
+  --cv-ov-bg: rgba(27, 28, 31, .985);
+  --cv-ov-line: rgba(239, 236, 230, .16);
+  --cv-ov-hover: rgba(239, 236, 230, .07);
+  --cv-dc-bg: rgba(239, 236, 230, .92);
+  --cv-dc-fg: #181715;
+  --cv-dc-line: rgba(24, 23, 21, .12);
 }
 @media (prefers-reduced-motion: no-preference) {
   :root {
