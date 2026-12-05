@@ -183,8 +183,17 @@ body {
 }
 .hero__title span, .hero__title em { display: block; }
 .hero__title em { padding-left: .65em; font-style: italic; }
-.hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-top: 1px solid rgba(255, 255, 255, .28); padding-top: 18px; }
-.hero__lead { font-size: clamp(15px, 1.2vw, 18px); opacity: .85; }
+.hero__row { display: flex; justify-content: space-between; align-items: center; gap: clamp(20px, 3vw, 48px); border-top: 1px solid rgba(255, 255, 255, .28); padding-top: 20px; }
+.hero__lead { max-width: 44ch; font-size: clamp(15px, 1.2vw, 18px); opacity: .85; }
+.hero__actions { display: flex; align-items: center; gap: clamp(20px, 2.8vw, 40px); flex: none; }
+.hero__cta { /* пилюля в духе .btn--ghost концепта 02, под тёмную монохромную сцену 03c */
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 26px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .44); background: rgba(11, 11, 12, .24); color: #fff;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  transition: background-color .35s var(--legato), border-color .35s var(--legato), color .35s var(--legato), transform .35s var(--legato);
+}
+.hero__cta:hover, .hero__cta:focus-visible { border-color: #fff; background: #fff; color: var(--ink); transform: translateY(-1px); }
 .hero__scroll {
   display: inline-flex; align-items: baseline; gap: 10px;
   font: italic 400 18px/1 var(--serif); letter-spacing: .04em; text-transform: none;
@@ -209,6 +218,8 @@ body {
 @media (max-width: 768px) {
   .hero__img { object-position: 80% 40%; }
   .hero__title em { padding-left: .35em; }
+  .hero__row { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero__actions { width: 100%; justify-content: space-between; }
 }
 
 /* ---------- лист поверх сцены ---------- */
@@ -304,36 +315,81 @@ body {
   .row--c .row__media { aspect-ratio: 4 / 3; }
 }
 
-/* ---------- II · партитуры: веер листов + 3D-наклон ---------- */
-.scores { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
+/* ---------- II · партитуры: 4 компактных листа в ряд + веер + 3D-наклон ---------- */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 32px);
+  align-items: stretch;
+}
+.score { display: flex; flex-direction: column; min-width: 0; }
 .score__sheet {
-  --sheet-pad: clamp(14px, 2vw, 28px);
-  position: relative; display: block;
+  --sheet-pad: clamp(10px, 1.2vw, 18px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 7;
   padding: var(--sheet-pad);
   background: var(--bg-2);
   perspective: 1400px;
 }
-.score__sheet img {
-  position: relative; z-index: 1; width: 100%; background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 30px 60px -30px var(--sheet-shadow);
+.score__page {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 100%;
+}
+.score__page img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 22px 44px -22px var(--sheet-shadow);
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform .7s var(--legato);
 }
-.score__sheet::before, .score__sheet::after {
-  content: ""; position: absolute; inset: var(--sheet-pad); background: #fff;
-  box-shadow: 0 20px 40px -24px var(--sheet-shadow);
+.score__page::before, .score__page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  box-shadow: 0 16px 32px -20px var(--sheet-shadow);
   transition: transform .8s var(--legato);
 }
-.score__sheet:hover::before, .score__sheet:focus-visible::before { transform: rotate(-2.5deg) translateX(-8px); }
-.score__sheet:hover::after, .score__sheet:focus-visible::after { transform: rotate(2deg) translateX(8px); }
-.score__body { margin-top: 32px; }
-.score__idx { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.score__body h3 { margin-top: 14px; font: italic 300 clamp(40px, 4.4vw, 72px)/.96 var(--serif); text-transform: none; }
-.score__author { margin-top: 8px; font: 400 20px/1.2 var(--serif); color: var(--muted); }
-.score__desc { margin: 16px 0 28px; color: var(--muted); max-width: 46ch; }
-.scores__all { display: flex; justify-content: flex-end; margin-top: clamp(48px, 6vw, 88px); padding-top: 22px; border-top: 1px solid var(--line); }
-@media (max-width: 768px) {
-  .scores { grid-template-columns: 1fr; gap: 80px; }
+.score__sheet:hover .score__page::before,
+.score__sheet:focus-visible .score__page::before { transform: rotate(-2.4deg) translateX(-6px); }
+.score__sheet:hover .score__page::after,
+.score__sheet:focus-visible .score__page::after { transform: rotate(2deg) translateX(6px); }
+.score__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+.score__idx { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.score__body h3 { margin-top: 10px; font: italic 300 clamp(26px, 2.2vw, 36px)/1.04 var(--serif); text-transform: none; }
+.score__author { margin-top: 6px; font: 400 17px/1.25 var(--serif); color: var(--muted); }
+.score__desc { margin: 12px 0 22px; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 38ch; }
+.score__body .btn {
+  margin-top: auto;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 20px;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .15em;
+}
+.scores__all { display: flex; justify-content: flex-end; margin-top: clamp(40px, 5vw, 72px); padding-top: 22px; border-top: 1px solid var(--line); }
+@media (max-width: 1080px) {
+  .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 44px); }
+}
+@media (max-width: 600px) {
+  .scores { grid-template-columns: 1fr; gap: 52px; }
+  .score__sheet { aspect-ratio: auto; }
   .scores__all { justify-content: flex-start; }
 }
 
