@@ -228,7 +228,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   box-shadow: 0 -40px 90px rgba(0, 0, 0, .45);
-  padding-bottom: 72px;
+  padding-bottom: 0;
 }
 
 /* ---------- партитурные детали ---------- */

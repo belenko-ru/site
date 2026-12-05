@@ -1,352 +1,263 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Роман Беленко — выбор дизайна</title>
-  <meta name="description" content="Варианты дизайна сайта Романа Беленко: 03b (Jost + Manrope) и 03c (Cormorant Garamond с курсивом + Manrope), новые 04–08 с правками, исходные концепты 01–03 и архив для сравнения.">
-  <meta name="theme-color" content="#F3F2EF">
+  <title>Роман Беленко — дирижёр, музыкант, аранжировщик</title>
+  <meta name="description" content="Роман Беленко — дирижёр, музыкант и аранжировщик. Партитуры под состав оркестра, занятия и выступления.">
+  <meta name="theme-color" content="#0B0B0C">
   <link rel="icon" href="data:,">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.cvReady)document.documentElement.classList.remove("js")},3000);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Jost:wght@300&amp;family=Manrope:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Manrope:wght@300;400;500;600&amp;display=swap">
   <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="media/v2/dir-arrangements.webp">
   <script src="shared.js" defer></script>
-  <style>
-    :root {
-      --bg: #F3F2EF; --fg: #141414; --muted: #6B6B6B; --line: rgba(0, 0, 0, .1);
-      --pad: clamp(20px, 4.6vw, 80px);
-      --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
-      --cv-sw-bg: rgba(255, 255, 255, .8); --cv-sw-fg: #555; --cv-sw-fg-hover: #141414;
-      --cv-sw-line: rgba(0, 0, 0, .08); --cv-sw-active-bg: #141414; --cv-sw-active-fg: #fff;
-      --cv-sw-font: var(--font);
-    }
-    body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; padding-bottom: 80px; }
-    .wrap { max-width: 1600px; margin-inline: auto; padding-inline: var(--pad); }
-
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 26px; font-size: 13.5px; }
-    .top b { font-weight: 600; font-size: 15px; }
-    .top a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .25s ease, border-color .25s ease; }
-    .top a:hover { color: var(--fg); border-color: var(--fg); }
-
-    .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: end; padding-block: clamp(48px, 8vw, 120px) clamp(40px, 6vw, 88px); border-bottom: 1px solid var(--line); }
-    .intro p.k { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-    .intro h1 { margin-top: 18px; font-weight: 300; font-size: clamp(44px, 7.4vw, 124px); line-height: .94; letter-spacing: -.045em; }
-    .intro .lead { color: var(--muted); max-width: 44ch; justify-self: end; }
-    @media (max-width: 800px) { .intro { grid-template-columns: 1fr; } .intro .lead { justify-self: start; } }
-
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 32px); padding-block: clamp(40px, 6vw, 88px); }
-    .card { display: block; text-decoration: none; }
-    .card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
-    .card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
-    .card:hover .card__media img { transform: scale(1.04); }
-    .card__label { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; }
-
-    /* 01 — светлый: белое поле, портрет справа, тонкая подпись */
-    .c1 .card__media { background: #fff; }
-    .c1 .card__media img { left: 38%; width: 62%; height: 78%; top: 8%; }
-    .c1 .card__label { color: #141414; font-weight: 300; font-size: clamp(28px, 2.6vw, 40px); line-height: .95; letter-spacing: -.04em; bottom: auto; top: 22px; }
-    .c1 .card__label small { display: block; margin-top: 10px; font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #6B6B6B; }
-    .c1 .card__thumb { position: absolute; left: 8%; bottom: 8%; width: 44%; aspect-ratio: 4 / 3; overflow: hidden; z-index: 1; }
-    .c1 .card__thumb img { left: 0; top: 0; width: 100%; height: 100%; }
-
-    /* 02 — тёмный: кадр из темноты, курсив */
-    .c2 .card__media { background: #0D0D0F; }
-    .c2 .card__media img { object-position: 50% 20%; filter: brightness(.9); }
-    .c2 .card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 13, 15, .92), transparent 55%); }
-    .c2 .card__label { color: #F2EFEA; font: italic 300 clamp(36px, 3.4vw, 56px)/.9 "Cormorant Garamond", Georgia, serif; }
-    .c2 .card__label small { display: block; margin-bottom: 10px; font: 500 11px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; color: #C9B28A; }
-
-    /* 03 — контраст: сцена сверху, белый лист снизу */
-    .c3 .card__media { background: #fff; }
-    .c3 .card__media img { height: 62%; object-position: 62% 32%; }
-    .c3 .card__media::before { content: ""; position: absolute; inset: 0 0 38% 0; z-index: 1; background: linear-gradient(to top, rgba(11, 11, 12, .55), transparent 60%); }
-    .c3 .card__label { color: #111; font: 300 clamp(26px, 2.4vw, 38px)/.95 "Jost", "Futura", sans-serif; text-transform: uppercase; }
-    .c3 .card__label small { display: block; margin-top: 10px; font: 500 11px/1 var(--font); letter-spacing: .16em; color: #6E6E6E; }
-    .c3 .card__stage { position: absolute; left: 22px; top: 22px; z-index: 2; color: #fff; font: 300 12px/1 "Jost", sans-serif; letter-spacing: .3em; text-transform: uppercase; }
-
-    .card__meta { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--line); }
-    .card__num { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .card__name { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
-    .card__go { font-size: 13px; font-weight: 500; transition: transform .3s ease; }
-    .card:hover .card__go { transform: translateX(6px); }
-    .card__desc { margin-top: 8px; color: var(--muted); font-size: 14.5px; max-width: 44ch; }
-    .swatches { display: flex; gap: 6px; margin-top: 14px; }
-    .swatches i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
-    @media (max-width: 960px) { .cards { grid-template-columns: 1fr; gap: 64px; } .card__media { aspect-ratio: 4 / 4.2; } }
-
-
-    /* группы */
-    .group { padding-block: clamp(40px, 6vw, 88px); border-bottom: 1px solid var(--line); }
-    .group__head { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline; margin-bottom: clamp(28px, 4vw, 56px); }
-    .group__num { font: italic 400 22px/1 "Cormorant Garamond", Georgia, serif; color: #7D6440; }
-    .group__head h2 { font-weight: 300; font-size: clamp(28px, 3.4vw, 48px); line-height: 1; letter-spacing: -.03em; }
-    .group__head p { grid-column: 2; color: var(--muted); max-width: 60ch; font-size: 15px; }
-    .cards--3 { padding-block: 0; }
-    .cards--5 { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(16px, 2vw, 32px); }
-    .cards--5 .card { grid-column: span 2; }
-    .cards--5 .card:nth-child(4) { grid-column: 2 / span 2; }
-    @media (max-width: 1100px) { .cards--5 { grid-template-columns: repeat(2, 1fr); } .cards--5 .card, .cards--5 .card:nth-child(4) { grid-column: auto; } }
-    @media (max-width: 640px) { .cards--5 { grid-template-columns: 1fr; gap: 56px; } }
-    .tag { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: #141414; color: #fff; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; }
-
-    /* новые 04–08: превью в духе варианта */
-    .n .card__media img { object-position: var(--pos, 50% 30%); }
-    .n .card__label { font: 300 clamp(30px, 2.6vw, 42px)/.92 "Cormorant Garamond", Georgia, serif; }
-    .n .card__label small { display: block; margin-top: 10px; font: 500 11px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; }
-    .n-light .card__media { background: #fff; }
-    .n-light .card__media > img { left: 38%; width: 62%; height: 78%; top: 8%; }
-    .n-light .card__label { top: 22px; bottom: auto; color: #141414; }
-    .n-light .card__label small { color: #7D6440; }
-    .n-light .card__thumb { position: absolute; left: 8%; bottom: 8%; width: 44%; aspect-ratio: 4 / 3; overflow: hidden; z-index: 1; }
-    .n-light .card__thumb img { left: 0; top: 0; width: 100%; height: 100%; object-position: 78% 40%; }
-    .n-dark .card__media { background: #0D0D0F; }
-    .n-dark .card__media img { filter: brightness(.88); }
-    .n-dark .card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 13, 15, .92), transparent 58%); }
-    .n-dark .card__label { color: #F2EFEA; font-style: italic; }
-    .n-dark .card__label small { margin: 0 0 10px; color: #C9B28A; font-style: normal; }
-    .n-curtain .card__media { background: #fff; }
-    .n-curtain .card__media > img { height: 60%; }
-    .n-curtain .card__media::before { content: ""; position: absolute; inset: 0 0 40% 0; z-index: 1; background: linear-gradient(to top, rgba(11, 11, 12, .6), transparent 60%); }
-    .n-curtain .card__media::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(90deg, #fff 50%, #121214 50%); box-shadow: 0 -18px 40px rgba(0, 0, 0, .35); }
-    .n-curtain .card__label { z-index: 2; color: #fff; mix-blend-mode: difference; }
-    .n-curtain .card__label small { color: inherit; opacity: .8; }
-    .n-curtain .card__stage { position: absolute; left: 22px; top: 22px; z-index: 2; color: #fff; font: italic 400 18px/1 "Cormorant Garamond", Georgia, serif; }
-
-    /* 03b — отдельная карточка: превью в духе 03 + блок сравнения */
-    .cards--feature { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 32px); }
-    .c3b .card__media img { object-position: 76% 36%; }
-    .c3b .card__stage { letter-spacing: .24em; }
-    /* 03c — тот же кадр, но антиква с курсивом из концепта 02 */
-    .c3c .card__media img { object-position: 76% 36%; }
-    .c3c .card__stage { font: italic 400 18px/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; text-transform: none; }
-    .c3c .card__label { font: 300 clamp(30px, 2.8vw, 44px)/.9 "Cormorant Garamond", Georgia, serif; text-transform: none; letter-spacing: -.01em; }
-    .c3c .card__label em { display: block; padding-left: .5em; font-style: italic; }
-    .c3c .card__label small { font: italic 400 15px/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .02em; color: #6E6E6E; }
-    .compare { align-self: end; display: grid; gap: 18px; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); background: rgba(255, 255, 255, .55); }
-    .compare h3 { font: 300 clamp(24px, 2.4vw, 34px)/1.05 "Jost", "Futura", sans-serif; text-transform: uppercase; }
-    .compare h3 em { font: italic 300 1.12em/1 "Cormorant Garamond", Georgia, serif; text-transform: none; }
-    .compare h4 { margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--fg); }
-    .compare ul { display: grid; gap: 8px; color: var(--muted); font-size: 14.5px; }
-    .compare li::before { content: "‖"; margin-right: 10px; color: var(--fg); }
-    .compare__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .compare__links a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--fg); border-radius: 999px; color: var(--fg); text-decoration: none; font-size: 13px; font-weight: 500; transition: background-color .3s ease, color .3s ease; }
-    .compare__links a:hover { background: var(--fg); color: #fff; }
-    @media (max-width: 1100px) { .cards--feature { grid-template-columns: 1fr 1fr; } .compare { grid-column: 1 / -1; } }
-    @media (max-width: 700px) { .cards--feature { grid-template-columns: 1fr; gap: 56px; } }
-
-    /* архив */
-    .archive { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); }
-    .arch { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 18px; align-items: baseline; padding: 26px 28px; border: 1px solid var(--line); background: rgba(255, 255, 255, .55); text-decoration: none; transition: background-color .3s ease, border-color .3s ease; }
-    .arch:hover { background: #fff; border-color: rgba(0, 0, 0, .25); }
-    .arch b { font-size: 19px; font-weight: 500; }
-    .arch span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-    .arch i { font-style: normal; transition: transform .3s ease; }
-    .arch:hover i { transform: translateX(6px); }
-    .arch p { grid-column: 2 / -1; color: var(--muted); font-size: 14.5px; }
-    @media (max-width: 760px) { .archive { grid-template-columns: 1fr; } }
-
-    .legacy { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 28px 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-    .legacy a { color: var(--fg); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--fg); padding-bottom: 2px; }
-  </style>
 </head>
 <body id="top">
-  <header class="top wrap">
-    <b>Роман Беленко</b>
-    <a href="legacy/">Текущий сайт (Legacy v1) →</a>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header data-solid-when="#paper">
+    <div class="site-header__inner wrap">
+      <a class="brand" href="#top">Роман Беленко</a>
+      <nav class="site-nav" id="site-nav" aria-label="Разделы">
+        <a href="#directions">Направления</a>
+        <a href="#scores">Партитуры</a>
+        <a href="#about">Обо мне</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="cv-tools">
+        <button class="lights" type="button" data-theme-toggle aria-pressed="false" aria-label="Переключить тему: ♯ светлая (диезы) / ♭ тёмная (бемоли)" data-title-light="♯ Светлая тема — диезы (нажмите для ♭ тёмной)" data-title-dark="♭ Тёмная тема — бемоли (нажмите для ♯ светлой)">
+          <span class="lights__opt lights__opt--day" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7.4 3.4v13.8M12.6 2.8v13.8" stroke-width="1.35" stroke-linecap="round"/><path d="M4.2 8.4 15.8 6.3M4.2 13.7 15.8 11.6" stroke-width="2.1" stroke-linecap="butt"/></svg></span>
+          <span class="lights__opt lights__opt--night" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7.2 3v13.6" stroke-width="1.45" stroke-linecap="round"/><path d="M7.2 10.6c2.2-2.1 6.3-1.7 5.9 1.3-.3 2.4-3.7 3.9-5.9 4.7" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="cv-burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-burger><span></span><span></span></button>
+      </div>
+    </div>
+    <!-- партитурный курсор прокрутки: от 0% до «Fine» -->
+    <div class="cv-progress" data-progress data-scroll-cursor aria-hidden="true"><i></i></div>
   </header>
 
-  <main>
-    <section class="intro wrap">
-      <div>
-        <p class="k">Редизайн · выбор дизайна</p>
-        <h1>Пять новых вариантов и&nbsp;архив</h1>
-      </div>
-      <p class="lead">Сверху — пара 03b / 03c: одна структура концепта 03 с музыкальными деталями, но разные шрифты — строгий Jost + Manrope или Cormorant Garamond с курсивом + Manrope из концепта 02 (в 03c ещё мозаика галереи из 02 и тексты из 01). Затем новые варианты 04–08 с правками Романа и новыми фото. Ниже — исходные концепты 01–03 и архив: Legacy v1 и забракованный v2. Переключаться можно капсулой внизу экрана.</p>
-    </section>
-
-    <section class="group wrap" aria-labelledby="g0">
-      <div class="group__head">
-        <span class="group__num">03b / 03c</span>
-        <h2 id="g0">Контрастный ритм: две типографики <span class="tag">новое</span></h2>
-        <p>Одна структура — чистый концепт 03 (строгий монохром, липкая сцена и наезжающий лист) с тонкими партитурными деталями и актуальным порядком секций. Разница: 03b — Jost + Manrope; 03c — Cormorant Garamond с курсивом + Manrope из концепта 02, компактная мозаика галереи из 02 и подробные описания из 01.</p>
-      </div>
-      <div class="cards--feature">
-        <a class="card c3 c3b" href="03b-editorial-musical/">
-          <div class="card__media">
-            <img src="media/v2/dir-arrangements.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="card__stage">Attacca ↓</span>
-            <span class="card__label">Роман Беленко<small>‖ I · Programma → V · Contatto</small></span>
-          </div>
-          <div class="card__meta"><span class="card__num">03b</span><span class="card__name">Контрастный + музыкальные детали</span><span class="card__go" aria-hidden="true">→</span></div>
-          <p class="card__desc">Jost + Manrope: заглавные, строгий гротеск, контурные номера. Сцена 9922 за пультом, белый лист наезжает поверх.</p>
-          <div class="swatches" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#FFFFFF"></i><i style="background:#F4F4F2"></i><i style="background:#6E6E6E"></i></div>
-        </a>
-        <a class="card c3 c3c" href="03c-editorial-serif/">
-          <div class="card__media">
-            <img src="media/v2/dir-arrangements.webp" width="1600" height="1200" alt="" loading="lazy">
-            <span class="card__stage">Attacca ↓</span>
-            <span class="card__label">Роман <em>Беленко</em><small>I · Programma → V · Contatto · ↑ D.C.</small></span>
-          </div>
-          <div class="card__meta"><span class="card__num">03c</span><span class="card__name">Контрастный + шрифты 02 с курсивом</span><span class="card__go" aria-hidden="true">→</span></div>
-          <p class="card__desc">Шрифты концепта 02 с курсивом (+ «↑ <i>D.C.</i>» в том же стиле), компактная мозаика галереи из 02 и подробные описания из 01: «Обо мне» — фото слева, текст справа. Тема — гравированным переключателем ♯ / ♭: ♯ светлая, ♭ тёмная.</p>
-          <div class="swatches" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#F3F1EC"></i><i style="background:#1B1C1F"></i><i style="background:#87837B"></i></div>
-        </a>
-        <div class="compare">
-          <h3>03b или <em>03c</em></h3>
-          <h4>Общее (к 03 добавлено)</h4>
-          <ul>
-            <li>«Attacca ↓», курсор прокрутки до «Fine», двойные тактовые черты</li>
-            <li>Ремарки I–V, legato-переходы, кнопка «↑ D.C.»</li>
-            <li>Белый или вечерний тёмный лист: в 03b — «Свет / Сцена», в 03c — ♯ / ♭</li>
-            <li>Новые фото, «Обо мне» перед галереей, значки контактов</li>
-          </ul>
-          <h4>Разница</h4>
-          <ul>
-            <li>03b — Jost + Manrope: заглавные, гротеск, контурные цифры</li>
-            <li>03c — шрифты концепта 02 с курсивом (+ D.C. в том же стиле), компактная мозаика галереи из 02, подробные описания из 01 и переключатель темы ♯ / ♭ (♯ светлая / ♭ тёмная) вместо «Свет / Сцена»</li>
-          </ul>
-          <div class="compare__links">
-            <a href="03-editorial-contrast/">03 <span aria-hidden="true">→</span></a>
-            <a href="03b-editorial-musical/">03b <span aria-hidden="true">→</span></a>
-            <a href="03c-editorial-serif/">03c <span aria-hidden="true">→</span></a>
+  <main id="main">
+    <!-- СЦЕНА: полноэкранный кадр за пультом, «лист» наезжает поверх -->
+    <section class="hero" data-hero-fade aria-labelledby="hero-title">
+      <img class="hero__img" src="media/v2/dir-arrangements.webp" width="1600" height="1200" alt="Роман Беленко за дирижёрским пультом перед оркестром" fetchpriority="high">
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__content wrap">
+        <p class="hero__kicker">Дирижёр · музыкант · аранжировщик</p>
+        <h1 class="hero__title" id="hero-title"><span>Роман</span><em>Беленко</em></h1>
+        <div class="hero__row">
+          <p class="hero__lead">Дирижирую духовыми и эстрадными оркестрами, пишу аранжировки под конкретный состав, преподаю и выступаю с ансамблем.</p>
+          <div class="hero__actions">
+            <a class="hero__cta" href="#contacts">Связаться</a>
+            <a class="hero__scroll" href="#paper" aria-label="Attacca — перейти к содержанию"><em>Attacca</em> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="group wrap" aria-labelledby="g1">
-      <div class="group__head">
-        <span class="group__num">I</span>
-        <h2 id="g1">Новые варианты 04–08 <span class="tag">с правками</span></h2>
-        <p>Новые фото и правки Романа: Направления → Партитуры → Обо мне → Галерея (в конце) → Контакты, итальянские ремарки, «Fine» и кнопка «↑ D.C.».</p>
-      </div>
-      <div class="cards--5">
-      <a class="card n n-light" href="04-light-portrait/" style="--pos: 50% 20%">
-        <div class="card__media">
-          <img src="media/v2/hero-0235.webp" width="1200" height="1440" alt="" loading="lazy">
-          <span class="card__thumb"><img src="media/v2/dir-arrangements.webp" width="1600" height="1200" alt="" loading="lazy"></span>
-          <span class="card__label">Роман<br>Беленко<small>Серия 01 · светлый</small></span>
+    <!-- ЛИСТ -->
+    <div class="paper" id="paper">
+      <!-- I · НАПРАВЛЕНИЯ -->
+      <section class="section wrap" id="directions" aria-labelledby="directions-title">
+        <div class="sec-top" data-reveal>
+          <div>
+            <p class="mark"><b>I</b> · Programma</p>
+            <h2 class="sec-title" id="directions-title">Направления</h2>
+          </div>
+          <p class="sec-lead">Три линии работы — от партитуры до сцены.</p>
         </div>
-        <div class="card__meta"><span class="card__num">04</span><span class="card__name">Светлый · портрет</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Серия 01: белое поле, журнальная асимметрия — портрет 0235 и сцена 9922. Триптих окон, стопка листов, галерея рядами.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#F7F7F5"></i><i style="background:#7D6440"></i><i style="background:#141414"></i></div>
-      </a>
-      <a class="card n n-dark" href="05-dark-portrait/" style="--pos: 50% 20%">
-        <div class="card__media">
-          <img src="media/v2/hero-0235.webp" width="1200" height="1440" alt="" loading="lazy">
-          <span class="card__label"><small>Серия 02А · портрет</small>Роман Беленко</span>
-        </div>
-        <div class="card__meta"><span class="card__num">05</span><span class="card__name">Тёмный · портрет</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Серия 02А: угольная сцена, латунь и кармин, портрет 0235 на весь первый экран. Партитуры светятся на тёмном.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#0D0D0F"></i><i style="background:#151518"></i><i style="background:#B53838"></i><i style="background:#C9B28A"></i><i style="background:#F2EFEA"></i></div>
-      </a>
-      <a class="card n n-dark" href="06-dark-stage/" style="--pos: 80% 40%">
-        <div class="card__media">
-          <img src="media/v2/dir-arrangements.webp" width="1600" height="1200" alt="" loading="lazy">
-          <span class="card__label"><small>Серия 02Б · сцена</small>Роман Беленко</span>
-        </div>
-        <div class="card__meta"><span class="card__num">06</span><span class="card__name">Тёмный · сцена</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Серия 02Б: тот же концертный стиль, но первый экран — широкий кадр за пультом 9922; в галерее — органный зал.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#0D0D0F"></i><i style="background:#151518"></i><i style="background:#B53838"></i><i style="background:#C9B28A"></i><i style="background:#F2EFEA"></i></div>
-      </a>
-      <a class="card n n-curtain" href="07-curtain-portrait/" style="--pos: 50% 18%">
-        <div class="card__media">
-          <img src="media/v2/hero-0235.webp" width="1200" height="1440" alt="" loading="lazy">
-          <span class="card__stage">Scena</span>
-          <span class="card__label">Роман Беленко<small>Светлая ◐ тёмная</small></span>
-        </div>
-        <div class="card__meta"><span class="card__num">07</span><span class="card__name">Занавес · портрет</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Серия 03А: липкий портрет 0235, поверх наезжает «занавес». Кнопка в шапке переключает светлую и тёмную тему.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#FFFFFF"></i><i style="background:#121214"></i><i style="background:#C9B28A"></i></div>
-      </a>
-      <a class="card n n-curtain" href="08-curtain-stage/" style="--pos: 80% 40%">
-        <div class="card__media">
-          <img src="media/v2/dir-arrangements.webp" width="1600" height="1200" alt="" loading="lazy">
-          <span class="card__stage">Scena</span>
-          <span class="card__label">Роман Беленко<small>Светлая ◐ тёмная</small></span>
-        </div>
-        <div class="card__meta"><span class="card__num">08</span><span class="card__name">Занавес · сцена</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Серия 03Б: «занавес» над широким кадром 9922, органный зал в галерее и тот же переключатель темы.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#FFFFFF"></i><i style="background:#121214"></i><i style="background:#C9B28A"></i></div>
-      </a>
-      </div>
-    </section>
+        <article class="row row--a" data-reveal>
+          <a class="row__media" href="#scores" tabindex="-1" aria-hidden="true" style="--pos: 55% 35%"><img src="media/v2/gallery-score-hands.webp" width="1200" height="1440" alt="" loading="lazy"></a>
+          <div class="row__body">
+            <h3>Аранжировки</h3>
+            <p>Партитуры под ваш состав — от уличного брасс-бэнда до духового и эстрадного оркестра с вокалом. Полная партитура и партии.</p>
+            <a class="more" href="#scores">Смотреть партитуры</a>
+          </div>
+        </article>
+        <article class="row row--b" data-reveal>
+          <a class="row__media" href="#contacts" tabindex="-1" aria-hidden="true" style="--pos: 50% 16%"><img src="media/v2/dir-lessons.webp" width="1200" height="1600" alt="" loading="lazy"></a>
+          <div class="row__body">
+            <h3>Обучение</h3>
+            <p>Индивидуальные занятия: дирижирование, фортепиано, гобой, саксофон, теория и сольфеджио, нотный набор в Sibelius.</p>
+            <a class="more" href="#contacts">Записаться</a>
+          </div>
+        </article>
+        <article class="row row--c" data-reveal>
+          <a class="row__media" href="#gallery" tabindex="-1" aria-hidden="true" style="--pos: 80% 50%"><img src="media/v2/dir-events.webp" width="1400" height="934" alt="" loading="lazy"></a>
+          <div class="row__body">
+            <h3>Выступления и ансамбль</h3>
+            <p>Концерты, праздники и частные события — сольно или вместе с ансамблем, программа под формат вечера.</p>
+            <a class="more" href="#gallery">Галерея</a>
+          </div>
+        </article>
+      </section>
 
-    <section class="group wrap" aria-labelledby="g2">
-      <div class="group__head">
-        <span class="group__num">II</span>
-        <h2 id="g2">Исходные концепты 01–03</h2>
-        <p>Первые три взгляда до правок — оставлены без изменений для сравнения.</p>
-      </div>
-    <div class="cards cards--3">
-      <a class="card c1" href="01-gallery-light/">
-        <div class="card__media">
-          <img src="media/photos/hero-portrait.webp" width="1200" height="1440" alt="" loading="lazy">
-          <span class="card__thumb"><img src="media/photos/about-conducting.webp" width="1600" height="1200" alt="" loading="lazy"></span>
-          <span class="card__label">Роман<br>Беленко<small>Галерейная подача</small></span>
+      <div class="barline wrap" data-reveal aria-hidden="true"></div>
+
+      <!-- II · ПАРТИТУРЫ -->
+      <section class="section wrap" id="scores" aria-labelledby="scores-title">
+        <div class="sec-top" data-reveal>
+          <div>
+            <p class="mark"><b>II</b> · Partitura</p>
+            <h2 class="sec-title" id="scores-title">Партитуры</h2>
+          </div>
+          <p class="sec-lead">Первые страницы реальных работ. Откройте лист, чтобы рассмотреть его поближе.</p>
         </div>
-        <div class="card__meta"><span class="card__num">01</span><span class="card__name">Галерейный светлый</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Белое поле, тонкие линии, журнальная асимметрия и фото без рамок — ближе всего к портфолио на Wfolio.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#F7F7F5"></i><i style="background:#6B6B6B"></i><i style="background:#141414"></i></div>
-      </a>
-      <a class="card c2" href="02-concert-dark/">
-        <div class="card__media">
-          <img src="media/photos/concert-baton-spotlight.webp" width="1200" height="1440" alt="" loading="lazy">
-          <span class="card__label"><small>Концертная афиша</small>Роман Беленко</span>
+        <div class="scores">
+          <article class="score" data-reveal>
+            <a class="score__sheet" href="media/scores/bad-guy-p1.webp" data-score data-title="Bad Guy" data-meta="Billie Eilish · Street band / брасс-бэнд" data-tilt>
+              <span class="score__page">
+                <img src="media/scores/bad-guy-p1.webp" width="1400" height="1981" alt="Партитура «Bad Guy», первая страница" loading="lazy">
+              </span>
+            </a>
+            <div class="score__body">
+              <p class="score__idx">A · Street band / брасс-бэнд</p>
+              <h3>Bad Guy</h3>
+              <p class="score__author">Billie Eilish</p>
+              <p class="score__desc">Аранжировка для street band: 2 трубы B, тенор-саксофон, тромбон, туба, ударная установка.</p>
+              <a class="btn" href="media/scores/bad-guy-p1.webp" data-score data-title="Bad Guy" data-meta="Billie Eilish · Street band / брасс-бэнд">Открыть партитуру</a>
+            </div>
+          </article>
+          <article class="score" data-reveal style="--reveal-delay:.08s">
+            <a class="score__sheet" href="media/scores/it-had-better-be-tonight-p1.webp" data-score data-title="It Had Better Be Tonight" data-meta="Henry Mancini · Духовой / эстрадный оркестр" data-tilt>
+              <span class="score__page">
+                <img src="media/scores/it-had-better-be-tonight-p1.webp" width="1400" height="1981" alt="Партитура «It Had Better Be Tonight», первая страница" loading="lazy">
+              </span>
+            </a>
+            <div class="score__body">
+              <p class="score__idx">B · Духовой / эстрадный оркестр</p>
+              <h3>It Had Better Be Tonight</h3>
+              <p class="score__author">Henry Mancini</p>
+              <p class="score__desc">Полная партитура для духового / эстрадного оркестра с вокалом и ритм-секцией.</p>
+              <a class="btn" href="media/scores/it-had-better-be-tonight-p1.webp" data-score data-title="It Had Better Be Tonight" data-meta="Henry Mancini · Духовой / эстрадный оркестр">Открыть партитуру</a>
+            </div>
+          </article>
+          <article class="score" data-reveal style="--reveal-delay:.16s">
+            <a class="score__sheet" href="media/scores/show-must-go-on-p1.webp" data-score data-title="The Show Must Go On" data-meta="Queen · Эстрадный состав со струнными" data-tilt>
+              <span class="score__page">
+                <img src="media/scores/show-must-go-on-p1.webp" width="1400" height="1981" alt="Партитура «The Show Must Go On», первая страница" loading="lazy">
+              </span>
+            </a>
+            <div class="score__body">
+              <p class="score__idx">C · Эстрадный состав со струнными</p>
+              <h3>The Show Must Go On</h3>
+              <p class="score__author">Queen</p>
+              <p class="score__desc">Полная партитура для эстрадного состава со струнными: тенор-саксофон, труба B, струнный квартет, фортепиано, гитара, бас и ударные.</p>
+              <a class="btn" href="media/scores/show-must-go-on-p1.webp" data-score data-title="The Show Must Go On" data-meta="Queen · Эстрадный состав со струнными">Открыть партитуру</a>
+            </div>
+          </article>
+          <article class="score" data-reveal style="--reveal-delay:.24s">
+            <a class="score__sheet" href="media/scores/nature-boy-p1.webp" data-score data-title="Nature Boy" data-meta="Eden Ahbez · James Last Orchestra · Труба in B" data-tilt>
+              <span class="score__page">
+                <img src="media/scores/nature-boy-p1.webp" width="1400" height="820" alt="Партия трубы «Nature Boy», фрагмент первых трёх строк" loading="lazy">
+              </span>
+            </a>
+            <div class="score__body">
+              <p class="score__idx">D · Партия соло · труба in B</p>
+              <h3>Nature Boy</h3>
+              <p class="score__author">Eden Ahbez · James Last Orchestra</p>
+              <p class="score__desc">Партия соло трубы in B (соло Чака Финдли) — фрагмент первых трёх строк с аккордовой сеткой.</p>
+              <a class="btn" href="media/scores/nature-boy-p1.webp" data-score data-title="Nature Boy" data-meta="Eden Ahbez · James Last Orchestra · Труба in B">Открыть партию</a>
+            </div>
+          </article>
         </div>
-        <div class="card__meta"><span class="card__num">02</span><span class="card__name">Концертный тёмный</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Угольная сцена, кадр из темноты, Cormorant Garamond и кармин с латунью. Партитуры светятся на тёмном.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#0D0D0F"></i><i style="background:#151518"></i><i style="background:#B53838"></i><i style="background:#C9B28A"></i><i style="background:#F2EFEA"></i></div>
-      </a>
-      <a class="card c3" href="03-editorial-contrast/">
-        <div class="card__media">
-          <img src="media/photos/about-conducting.webp" width="1600" height="1200" alt="" loading="lazy">
-          <span class="card__stage">Сцена</span>
-          <span class="card__label">Роман Беленко<small>→ белая галерея</small></span>
+        <div class="scores__all" data-reveal>
+          <a class="more" href="legacy/arrangements/">Все аранжировки →</a>
         </div>
-        <div class="card__meta"><span class="card__num">03</span><span class="card__name">Контрастный ритм</span><span class="card__go" aria-hidden="true">→</span></div>
-        <p class="card__desc">Первый экран — тёмный кадр с оркестром на всю ширину; дальше белый лист наезжает на сцену и открывает галерею.</p>
-        <div class="swatches" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#FFFFFF"></i><i style="background:#F4F4F2"></i><i style="background:#6E6E6E"></i></div>
-      </a>
+      </section>
+
+      <div class="barline wrap" data-reveal aria-hidden="true"></div>
+
+      <!-- III · ОБО МНЕ -->
+      <section class="section wrap about" id="about" aria-labelledby="about-title">
+        <figure class="about__photo" data-reveal>
+          <img src="media/v2/about-0240.webp" width="1200" height="1440" alt="Роман Беленко поправляет бабочку, студийный портрет" loading="lazy">
+        </figure>
+        <div class="about__text" data-reveal style="--reveal-delay:.1s">
+          <p class="mark"><b>III</b> · Persona</p>
+          <h2 class="sec-title" id="about-title">Обо мне</h2>
+          <p class="about__lead">Дирижёр, музыкант и аранжировщик. Работаю с духовыми и эстрадными оркестрами, пишу партитуры под конкретный состав и задачу коллектива.</p>
+          <p>Между сценой и нотным листом — одна логика: оркестр должен звучать собранно, а музыканту должно быть удобно играть. Это же стараюсь передать ученикам на занятиях.</p>
+          <dl class="services">
+            <div><dt>Дирижирование</dt><dd>духовые и эстрадные оркестры</dd></div>
+            <div><dt>Аранжировки</dt><dd>от брасс-бэнда до оркестра с вокалом</dd></div>
+            <div><dt>Обучение</dt><dd>инструменты, теория, дирижирование</dd></div>
+            <div><dt>Ансамбль</dt><dd>концерты и частные события</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="barline wrap" data-reveal aria-hidden="true"></div>
+
+      <!-- IV · ГАЛЕРЕЯ: компактная мозаика концепта 02, подписи — при наведении и в лайтбоксе -->
+      <section class="section wrap" id="gallery" aria-labelledby="gallery-title">
+        <div class="sec-top" data-reveal>
+          <div>
+            <p class="mark"><b>IV</b> · Galleria</p>
+            <h2 class="sec-title" id="gallery-title">Галерея</h2>
+          </div>
+          <p class="sec-lead">Сцена, репетиции и портреты. Нажмите на кадр, чтобы открыть его во весь экран.</p>
+        </div>
+        <ul class="mosaic" data-reveal>
+          <li class="m-a"><a href="media/v2/gallery-hall-bow.webp" data-lightbox data-caption="Поклон после концерта — с хором и оркестром на большой сцене"><img src="media/v2/gallery-hall-bow.webp" width="1600" height="1068" alt="Поклон после концерта — с хором и оркестром на большой сцене" loading="lazy"><span class="m-cap">Поклон после концерта</span></a></li>
+          <li class="m-b"><a href="media/v2/event-host.webp" data-lightbox data-caption="Ведущий вечера: Роман Беленко с микрофоном"><img src="media/v2/event-host.webp" width="1400" height="934" alt="Ведущий вечера: Роман Беленко с микрофоном" loading="lazy"><span class="m-cap">Ведущий вечера</span></a></li>
+          <li class="m-c"><a href="media/v2/gallery-kids-stage.webp" data-lightbox data-caption="Детский духовой оркестр на открытой сцене в Москве"><img src="media/v2/gallery-kids-stage.webp" width="1600" height="1066" alt="Детский духовой оркестр на открытой сцене в Москве" loading="lazy"><span class="m-cap">Открытая сцена</span></a></li>
+          <li class="m-d"><a href="media/v2/gallery-piano-solo.webp" data-lightbox data-caption="За белым роялем — сольная программа"><img src="media/v2/gallery-piano-solo.webp" width="1600" height="1074" alt="За белым роялем — сольная программа" loading="lazy"><span class="m-cap">За роялем</span></a></li>
+          <li class="m-e"><a href="media/v2/gallery-organ-hall.webp" data-lightbox data-caption="За пультом в органном зале — хор и оркестр"><img src="media/v2/gallery-organ-hall.webp" width="1600" height="1066" alt="За пультом в органном зале — хор и оркестр" loading="lazy"><span class="m-cap">Органный зал</span></a></li>
+          <li class="m-f"><a href="media/v2/gallery-stage-baton.webp" data-lightbox data-caption="На сцене в свете прожекторов — управление оркестром"><img src="media/v2/gallery-stage-baton.webp" width="1000" height="1394" alt="На сцене в свете прожекторов — управление оркестром" loading="lazy"><span class="m-cap">В свете сцены</span></a></li>
+          <li class="m-g"><a href="media/v2/gallery-studio-baton.webp" data-lightbox data-caption="Студийный портрет с дирижёрской палочкой"><img src="media/v2/gallery-studio-baton.webp" width="1200" height="1800" alt="Студийный портрет с дирижёрской палочкой" loading="lazy"><span class="m-cap">С палочкой</span></a></li>
+          <li class="m-h"><a href="media/v2/concert-profile-bassoon.webp" data-lightbox data-caption="Кульминация — дирижёр и духовой оркестр"><img src="media/v2/concert-profile-bassoon.webp" width="1200" height="1440" alt="Кульминация — дирижёр и духовой оркестр" loading="lazy"><span class="m-cap">Кульминация</span></a></li>
+        </ul>
+      </section>
+
+      <div class="barline wrap" data-reveal aria-hidden="true"></div>
+
+      <!-- V · КОНТАКТЫ -->
+      <section class="section wrap contacts" id="contacts" aria-labelledby="contacts-title">
+        <div class="sec-top" data-reveal>
+          <div>
+            <p class="mark"><b>V</b> · Contatto</p>
+            <h2 class="sec-title" id="contacts-title">Контакты</h2>
+          </div>
+          <p class="sec-lead">Аранжировка, занятия или выступление — напишите, отвечу лично.</p>
+        </div>
+        <ul class="reach" data-reveal>
+          <li>
+            <a href="https://t.me/RomanLead33" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+              <span class="reach__icon reach__icon--tg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 2.8 11.2l6.1 2.1L11 20l3.3-4.1 4.9 3.6L21 4Z"/><path d="m8.9 13.3 9.4-7.1-6.6 8.4"/></svg></span>
+              <span class="reach__text">Telegram</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/79998236333" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+              <span class="reach__icon reach__icon--wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3.6 20.4 5 16.3A8.6 8.6 0 1 1 8 19.1l-4.4 1.3Z"/><path d="M9.2 8.4c-.4.9-.2 2.3 1 3.9 1.3 1.7 2.8 2.5 3.8 2.6l1.3-1.2-1.8-1.2-.9.7c-.7-.3-1.4-1-1.8-1.8l.6-.9-1-1.9-1.2-.2Z"/></svg></span>
+              <span class="reach__text">WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+79998236333" aria-label="Позвонить: +7 999 823-63-33">
+              <span class="reach__icon reach__icon--tel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5.2 3.5h3.3l1.7 4.3-2.2 1.4a11 11 0 0 0 4.8 4.8l1.4-2.2 4.3 1.7v3.3a1.7 1.7 0 0 1-1.8 1.7A15.5 15.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8Z"/></svg></span>
+              <span class="reach__text">Позвонить</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <div class="barline barline--fine wrap" data-reveal aria-hidden="true"></div>
+
+      <footer class="footer wrap">
+        <p>© 2026 Роман Беленко</p>
+        <p class="footer__fine">Fine</p>
+        <p class="footer__note">Дирижёр · музыкант · аранжировщик</p>
+      </footer>
     </div>
-    </section>
-
-    <section class="group wrap" aria-labelledby="g3">
-      <div class="group__head">
-        <span class="group__num">III</span>
-        <h2 id="g3">Архив для сравнения</h2>
-        <p>Текущий сайт и забракованная версия v2 — статичный снимок главной страницы.</p>
-      </div>
-      <div class="archive">
-        <a class="arch" href="legacy/"><span>v1</span><b>Legacy v1 — текущий сайт</b><i aria-hidden="true">→</i><p>Рабочая версия со всеми страницами: аранжировки, обучение, выступления.</p></a>
-        <a class="arch" href="v2-rejected/"><span>v2</span><b>Забракованный v2</b><i aria-hidden="true">→</i><p>Снимок главной редизайна v2, отклонённого после просмотра. Только для сравнения.</p></a>
-      </div>
-    </section>
-
-    <section class="legacy wrap">
-      <p>Все варианты закрыты от индексации и не заменяют текущий сайт.</p>
-      <a href="legacy/">Открыть Legacy v1</a>
-    </section>
   </main>
 
-  <nav class="cv-switch cv-switch--series" aria-label="Варианты дизайна">
-    <a href="01-gallery-light/" title="01 · Галерейный светлый"><b>01</b><span class="cv-switch__label">Светлый</span></a>
-    <a href="02-concert-dark/" title="02 · Концертный тёмный"><b>02</b><span class="cv-switch__label">Тёмный</span></a>
-    <a href="03-editorial-contrast/" title="03 · Контрастный ритм"><b>03</b><span class="cv-switch__label">Контрастный</span></a>
-    <a href="03b-editorial-musical/" title="03b · Контрастный + музыкальный"><b>03b</b><span class="cv-switch__label">Музыкальный</span></a>
-    <a href="03c-editorial-serif/" title="03c · Контрастный + шрифты 02 с курсивом"><b>03c</b><span class="cv-switch__label">Курсив</span></a>
-    <span class="cv-switch__sep" aria-hidden="true"></span>
-    <a href="04-light-portrait/" title="04 · Светлый · портрет"><b>04</b><span class="cv-switch__label">Светлый</span></a>
-    <a href="05-dark-portrait/" title="05 · Тёмный · портрет"><b>05</b><span class="cv-switch__label">Тёмный</span></a>
-    <a href="06-dark-stage/" title="06 · Тёмный · сцена"><b>06</b><span class="cv-switch__label">Сцена</span></a>
-    <a href="07-curtain-portrait/" title="07 · Занавес · портрет"><b>07</b><span class="cv-switch__label">Занавес</span></a>
-    <a href="08-curtain-stage/" title="08 · Занавес · сцена"><b>08</b><span class="cv-switch__label">Занавес·сцена</span></a>
-    <span class="cv-switch__sep" aria-hidden="true"></span>
-    <a href="./" aria-current="page">Выбор</a>
-    <a href="legacy/"><span class="cv-switch__long">Legacy&nbsp;</span>v1</a>
-  </nav>
+  <a class="cv-dc" href="#top" data-dc aria-label="D.C. — к началу страницы"><span class="cv-dc__arrow" aria-hidden="true">↑</span><em class="cv-dc__mark" aria-hidden="true">D.C.</em><span class="cv-dc__more" aria-hidden="true">к&nbsp;началу</span></a>
 </body>
 </html>

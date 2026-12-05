@@ -337,7 +337,7 @@ dialog.cv-lightbox[open] { display: flex; flex-direction: column; animation: cv-
   transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
 }
 @media (max-width: 768px) {
-  .cv-dc { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 54px); height: 42px; }
+  .cv-dc { bottom: max(16px, env(safe-area-inset-bottom)); height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cv-dc, .cv-dc__arrow, .cv-dc__more { transition: none; }
